@@ -8,15 +8,15 @@ export default defineAppConfig({
     list: [
       {
         pagePath: "pages/index/index",
-        text: "首页",
+        text: "",
       },
       {
         pagePath: "pages/plant-advice/plantAdvice",
-        text: "种植建议",
+        text: "",
       },
       {
         pagePath: "pages/profile/profile",
-        text: "个人中心",
+        text: "",
       },
     ],
   },

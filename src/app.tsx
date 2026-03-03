@@ -6,17 +6,13 @@ import "@nutui/nutui-react-taro/dist/style.css";
 import store from "./store";
 
 function App({ children }: PropsWithChildren<any>): ReactNode {
+  hideTabBar();
   useLaunch(() => {
     console.log("App launched.");
-    hideTabBar();
   });
 
   // children 是将要会渲染的页面
-  return (
-    <Provider store={store}>
-      {children}
-    </Provider>
-  );
+  return <Provider store={store}>{children}</Provider>;
 }
 
 export default App;

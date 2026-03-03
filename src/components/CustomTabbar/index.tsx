@@ -52,17 +52,15 @@ const CustomTabbar: React.FC = () => {
   };
 
   return (
-    <div className="custom-tabbar-wrapper">
-      <Tabbar value={activeTab} onSwitch={handleChange} safeArea>
-        {tabList.map((item, index) => (
-          <Tabbar.Item
-            key={item.path}
-            title={item.name}
-            icon={item.icon}
-          ></Tabbar.Item>
-        ))}
-      </Tabbar>
-    </div>
+    <Tabbar value={activeTab} onSwitch={handleChange} safeArea={true} fixed>
+      {tabList.map((item, index) => (
+        <Tabbar.Item
+          key={item.path}
+          title={item.name}
+          icon={item.icon}
+        ></Tabbar.Item>
+      ))}
+    </Tabbar>
   );
 };
 
