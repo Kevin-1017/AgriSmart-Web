@@ -26,4 +26,11 @@ export default defineAppConfig({
     navigationBarTitleText: "AgriSmart",
     navigationBarTextStyle: "black",
   },
+  // 位置权限配置（微信小程序 7.0+ 要求）
+  permission: {
+    "scope.userLocation": {
+      desc: "获取您的位置信息以提供本地农业气象预警服务",
+    },
+  },
+  requiredPrivateInfos: ["getLocation", "chooseLocation"],
 });

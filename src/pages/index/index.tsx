@@ -13,30 +13,20 @@ import Echarts from "@/components/Echarts";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
 import CustomTabbar from "@/components/CustomTabbar";
+import { getRiskWarning, type RiskWarning } from "@/services/api";
 import "./index.scss";
 
-// 模拟风险预警数据
-const riskData = [
+// 高德 API Key
+const AMAP_KEY = "6190b089bf651751d48bab9b7a36f8c7";
+
+// 模拟风险预警数据（备用）
+const mockRiskData: RiskWarning[] = [
   {
     id: 1,
     icon: "warn",
-    title: "高温预警",
-    content: "预计未来三天温度将持续超过35℃，请注意作物防晒保湿。",
-    time: "2026-02-28 10:30",
-  },
-  {
-    id: 2,
-    icon: "notice",
-    title: "病虫害预警",
-    content: "近期监测到蚜虫活动频繁，请注意田间防治。",
-    time: "2026-02-28 09:15",
-  },
-  {
-    id: 3,
-    icon: "tips",
-    title: "干旱预警",
-    content: "未来一周降水偏少，建议提前做好灌溉准备。",
-    time: "2026-02-27 16:45",
+    title: "接口调用失败",
+    content: "",
+    time: "",
   },
 ];
 
@@ -100,6 +90,7 @@ const HomePage = () => {
   const [timeRange, setTimeRange] = useState<"sevenDays" | "thirtyDays">(
     "sevenDays",
   );
+  const [riskData, setRiskData] = useState<RiskWarning[]>([]);
 
   // 获取当前产品的价格数据
   const currentData = priceData[currentProduct][timeRange];
@@ -131,8 +122,8 @@ const HomePage = () => {
       },
     },
     grid: {
-      left: "8%",    // 进一步增加左边距，给y轴标签更多空间
-      right: "6%",   // 增加右边距
+      left: "8%", // 进一步增加左边距，给y轴标签更多空间
+      right: "6%", // 增加右边距
       bottom: "8%",
       top: "8%",
       containLabel: true,
@@ -150,12 +141,12 @@ const HomePage = () => {
     },
     yAxis: {
       type: "value",
-      position: 'left', // 确保y轴在左侧
-      offset: 5,        // 增加偏移量，使y轴标签离y轴线更远
+      position: "left", // 确保y轴在左侧
+      offset: 5, // 增加偏移量，使y轴标签离y轴线更远
       axisLabel: {
         formatter: "{value} 元/斤",
         fontSize: 10,
-        margin: 20,  // 增加y轴标签的边距
+        margin: 20, // 增加y轴标签的边距
       },
       axisTick: {
         show: false, // 隐藏y轴刻度线
@@ -164,9 +155,9 @@ const HomePage = () => {
         show: true, // 显示水平分割线
         lineStyle: {
           type: "dashed",
-          opacity: 0.3
-        }
-      }
+          opacity: 0.3,
+        },
+      },
     },
     series: [
       {
@@ -189,6 +180,85 @@ const HomePage = () => {
   };
   const [navHeight, setNavHeight] = useState(0);
   const [statusBarHeight, setStatusBarHeight] = useState(0);
+  const [currentCity, setCurrentCity] = useState<string>("");
+  const [locationInfo, setLocationInfo] = useState<{
+    city: string;
+    district: string;
+    lat: number;
+    lon: number;
+  } | null>(null);
+
+  useEffect(() => {
+    // 获取用户当前位置
+    Taro.getLocation({
+      type: "gcj02",
+      isHighAccuracy: true, // 高精度
+      success: (res) => {
+        console.log("位置信息:", res);
+        console.log("纬度:", res.latitude);
+        console.log("经度:", res.longitude);
+
+        // 调用高德地图逆地理编码 API 获取城市信息（使用原生 Taro.request）
+        Taro.request({
+          url: "https://restapi.amap.com/v3/geocode/regeo",
+          method: "GET",
+          data: {
+            location: `${res.longitude},${res.latitude}`, // 经度在前，纬度在后
+            key: AMAP_KEY,
+            extensions: "base",
+          },
+          success: (apiRes) => {
+            console.log("逆地理编码结果:", apiRes);
+            if (apiRes.statusCode === 200 && apiRes.data?.regeocode) {
+              const addressComponent = apiRes.data.regeocode.addressComponent;
+              // 处理直辖市情况（city 为空时使用 province）
+              const city = addressComponent.city || addressComponent.province;
+              const district = addressComponent.district;
+              setCurrentCity(`${city}${district}`);
+
+              // 保存位置信息用于调用后端 API
+              const locationData = {
+                city,
+                district,
+                lat: res.latitude,
+                lon: res.longitude,
+              };
+              setLocationInfo(locationData);
+            } else {
+              setCurrentCity("位置解析失败");
+            }
+          },
+          fail: (err) => {
+            console.error("逆地理编码请求失败:", err);
+            setCurrentCity("获取城市失败");
+          },
+        });
+      },
+      fail: (err) => {
+        console.error("获取位置失败:", err);
+        setCurrentCity("位置获取失败");
+      },
+    });
+  }, []);
+
+  // 调用后端 API 获取风险预警数据
+  useEffect(() => {
+    const fetchRiskWarning = async () => {
+      if (!locationInfo) return;
+
+      try {
+        const data = await getRiskWarning(locationInfo);
+        console.log("风险预警数据:", data);
+        if (Array.isArray(data)) {
+          setRiskData(data);
+        }
+      } catch (err) {
+        console.error("获取风险预警失败:", err);
+      }
+    };
+
+    fetchRiskWarning();
+  }, [locationInfo]);
 
   useEffect(() => {
     // 获取胶囊按钮信息以计算导航栏高度（适配不同手机）
@@ -243,7 +313,7 @@ const HomePage = () => {
               display: "block",
             }}
           >
-            风险预警
+            风险预警（当前位置：{currentCity}）
           </Text>
 
           <Swiper
@@ -252,24 +322,30 @@ const HomePage = () => {
             loop
             style={{ height: "calc(100% - 30px)" }}
           >
-            {riskData.map((item) => (
-              <SwiperItem key={item.id}>
-                <Card
-                  title={`⚠️${item.title}`}
-                  extra={
-                    <Text style={{ fontSize: "12px", color: "#999" }}>
-                      {item.time}
-                    </Text>
-                  }
-                  description={
-                    <Text style={{ color: "#666", fontSize: "14px" }}>
-                      {item.content}
-                    </Text>
-                  }
-                  style={{ height: "100%" }}
-                ></Card>
+            {riskData.length > 0 ? (
+              riskData.map((item) => (
+                <SwiperItem key={item.id}>
+                  <Card
+                    title={`⚠️${item.title}`}
+                    extra={
+                      <Text style={{ fontSize: "12px", color: "#999" }}>
+                        {item.time}
+                      </Text>
+                    }
+                    description={
+                      <Text style={{ color: "#666", fontSize: "14px" }}>
+                        {item.content}
+                      </Text>
+                    }
+                    style={{ height: "100%" }}
+                  ></Card>
+                </SwiperItem>
+              ))
+            ) : (
+              <SwiperItem>
+                <Card title="接口调用失败" style={{ height: "100%" }}></Card>
               </SwiperItem>
-            ))}
+            )}
           </Swiper>
         </View>
 
