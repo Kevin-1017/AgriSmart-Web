@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { Tabbar } from "@nutui/nutui-react-taro";
-import { Home, User, Cart } from "@nutui/icons-react-taro";
+import { CoverView } from "@tarojs/components";
+import { Home, User, Cart, Location } from "@nutui/icons-react-taro";
 import Taro, { useRouter } from "@tarojs/taro";
 import { useSelector, useDispatch } from "react-redux";
 import { setActiveTab } from "../../store/tabSlice";
@@ -10,8 +11,13 @@ import "./index.scss";
 const tabList = [
   { path: "pages/index/index", name: "首页", icon: <Home /> },
   {
-    path: "pages/plant-advice/plantAdvice",
-    name: "种植建议",
+    path: "pages/supply-hall/supply-hall",
+    name: "供应大厅",
+    icon: <Location />,
+  },
+  {
+    path: "pages/purchase-hall/purchase-hall",
+    name: "采购大厅",
     icon: <Cart />,
   },
   { path: "pages/profile/profile", name: "个人中心", icon: <User /> },
@@ -52,15 +58,17 @@ const CustomTabbar: React.FC = () => {
   };
 
   return (
-    <Tabbar value={activeTab} onSwitch={handleChange} safeArea={true} fixed>
-      {tabList.map((item, index) => (
-        <Tabbar.Item
-          key={item.path}
-          title={item.name}
-          icon={item.icon}
-        ></Tabbar.Item>
-      ))}
-    </Tabbar>
+    <CoverView className="custom-tabbar">
+      <Tabbar value={activeTab} onSwitch={handleChange} safeArea={true} fixed>
+        {tabList.map((item, index) => (
+          <Tabbar.Item
+            key={item.path}
+            title={item.name}
+            icon={item.icon}
+          ></Tabbar.Item>
+        ))}
+      </Tabbar>
+    </CoverView>
   );
 };
 

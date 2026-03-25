@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"d:\\\\Kevin\\\\项目\\\\毕设\\\\project\\\\agri-smart-miniprogram\\\\dist\\\\components\\\\ec-canvas\")"
+    ]
+  }
+}

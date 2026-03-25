@@ -23,6 +23,12 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["./src", "./types", "./config", "src/components/CustomTabbar"],
+  "include": [
+    "./src",
+    "./types",
+    "./config",
+    "src/components/CustomTabbar",
+    "src/custom.d.ts"
+  ],
   "compileOnSave": false
 }

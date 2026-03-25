@@ -1,59 +1,110 @@
-import React from "react";
-import { View, Text } from "@tarojs/components";
-import { Card, Avatar, Cell, Divider } from "@nutui/nutui-react-taro";
-import CustomTabbar from "@/components/CustomTabbar";
+import React, { useRef } from 'react';
+import { View, Text } from '@tarojs/components';
+import { Avatar, Button } from '@nutui/nutui-react-taro';
+import Taro from '@tarojs/taro';
+import { useSelector, useDispatch } from 'react-redux';
+import { RootState } from '@/store';
+import { logout } from '@/store/userSlice';
+import PageLayout, { PageLayoutRef } from '@/components/PageLayout';
+import './profile.scss';
 
-const ProfilePage = () => {
+const ProfilePage: React.FC = () => {
+  const dispatch = useDispatch();
+  const userState = useSelector((state: RootState) => state.user);
+  const pageLayoutRef = useRef<PageLayoutRef>(null);
+
+  const handleLogin = () => {
+    Taro.navigateTo({ url: '/pages/login/login' });
+  };
+
+  const handleLogout = () => {
+    Taro.showModal({
+      title: '确认退出',
+      content: '确定要退出登录吗？',
+      success: (res) => {
+        if (res.confirm) {
+          dispatch(logout as any)();
+          pageLayoutRef.current?.showSucMsg('已退出');
+        }
+      },
+    });
+  };
+
+  const navigateTo = (url: string) => {
+    if (!userState.isLoggedIn) {
+      pageLayoutRef.current?.showErrMsg('请先登录');
+      return;
+    }
+    // 携带 from 参数，标识从个人中心进入
+    Taro.navigateTo({ url: `${url}?from=profile` });
+  };
+
   return (
-    <View className="profile">
-      <View className="container">
-        <Card style={{ padding: "20px 16px", backgroundColor: "#f6f7f9" }}>
-          <View
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
+    <PageLayout ref={pageLayoutRef} title="个人中心">
+      <View className="profile-container">
+        {/* 用户信息卡片 */}
+        <View className="user-card">
+          <View className="user-info">
             <Avatar
-              size="x-large"
-              icon="https://img12.360buyimg.com/imagetools/jfs/t1/143702/31/16654/116794/5fc6f06dE5a2f0c9d/02c8fcf2bec0b8d9.png"
+              size="large"
+              icon={
+                userState.avatar ||
+                'https://img12.360buyimg.com/imagetools/jfs/t1/143702/31/16654/116794/5fc6f06dE5a2f0c9d/02c8fcf2bec0b8d9.png'
+              }
             />
-            <Text
-              style={{
-                marginTop: "10px",
-                fontSize: "16px",
-                fontWeight: "bold",
-              }}
-            >
-              张三
-            </Text>
-            <Text style={{ color: "#888", fontSize: "14px", marginTop: "4px" }}>
-              认证农户
-            </Text>
+            <View className="user-details">
+              {userState.isLoggedIn ? (
+                <>
+                  <Text className="username">{userState.username}</Text>
+                  <Text className="user-phone">{userState.phone}</Text>
+                </>
+              ) : (
+                <>
+                  <Text className="username">未登录</Text>
+                  <Text className="user-tip">登录后享受更多服务</Text>
+                </>
+              )}
+            </View>
           </View>
-        </Card>
-
-        <View style={{ padding: "16px" }}>
-          <Card title="我的服务">
-            <Cell title="我的农场" />
-            <Cell title="订单管理" />
-            <Cell title="收益统计" />
-            <Cell title="消息通知" />
-          </Card>
-
-          <Divider style={{ margin: "16px 0" }} />
-
-          <Card title="设置">
-            <Cell title="账户设置" />
-            <Cell title="隐私设置" />
-            <Cell title="帮助与反馈" />
-            <Cell title="关于我们" />
-          </Card>
+          {!userState.isLoggedIn && (
+            <Button
+              type="primary"
+              size="small"
+              className="login-btn"
+              onClick={handleLogin}
+            >
+              去登录
+            </Button>
+          )}
         </View>
+
+        {/* 我的订单 */}
+        <View className="menu-section">
+          <View className="menu-card">
+            <View className="menu-item" onClick={() => navigateTo('/pages/purchase-hall/purchase-hall')}>
+              <Text>我的采购</Text>
+              <Text className="arrow">›</Text>
+            </View>
+            <View className="menu-item" onClick={() => navigateTo('/pages/supply-hall/supply-hall')}>
+              <Text>我的供应</Text>
+              <Text className="arrow">›</Text>
+            </View>
+          </View>
+        </View>
+
+        {/* 设置 */}
+        {userState.isLoggedIn && (
+          <View className="menu-section">
+            <View className="menu-card">
+              <View className="menu-item logout-item" onClick={handleLogout}>
+                <Text>退出登录</Text>
+                <Text className="arrow">›</Text>
+              </View>
+            </View>
+          </View>
+        )}
       </View>
-      <CustomTabbar />
-    </View>
+    </PageLayout>
   );
 };
 

@@ -1,22 +1,29 @@
 export default defineAppConfig({
   pages: [
     "pages/index/index",
-    "pages/plant-advice/plantAdvice",
+    "pages/supply-hall/supply-hall",
+    "pages/purchase-hall/purchase-hall",
     "pages/profile/profile",
+    "pages/login/login",
+    "pages/publish/publish",
   ],
   tabBar: {
     list: [
       {
         pagePath: "pages/index/index",
-        text: "",
+        text: "首页",
       },
       {
-        pagePath: "pages/plant-advice/plantAdvice",
-        text: "",
+        pagePath: "pages/supply-hall/supply-hall",
+        text: "供应大厅",
+      },
+      {
+        pagePath: "pages/purchase-hall/purchase-hall",
+        text: "采购大厅",
       },
       {
         pagePath: "pages/profile/profile",
-        text: "",
+        text: "个人中心",
       },
     ],
   },

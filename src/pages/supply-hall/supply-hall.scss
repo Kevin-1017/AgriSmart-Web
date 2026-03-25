@@ -1,0 +1,227 @@
+.supply-hall-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 60px;
+}
+
+.supply-hall-container {
+  padding: 0 12px;
+}
+
+.page-title {
+  padding: 16px 0;
+  text-align: center;
+}
+
+.page-title text {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.search-section {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f5f5f5;
+  padding: 8px 0;
+}
+
+.order-list {
+  margin-top: 8px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 0;
+  color: #999;
+}
+
+.order-item {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.product-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.publish-time {
+  font-size: 12px;
+  color: #999;
+}
+
+.order-quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.quantity-text {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ff4d4f;
+}
+
+.price-tag {
+  background: #fff7e6;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #ff9800;
+}
+
+.order-description {
+  margin-bottom: 8px;
+}
+
+.order-description text {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.order-info-row {
+  display: flex;
+  margin-bottom: 4px;
+}
+
+.info-label {
+  font-size: 13px;
+  color: #999;
+  min-width: 80px;
+}
+
+.info-value {
+  font-size: 13px;
+  color: #666;
+}
+
+.order-footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.my-order-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.action-btn {
+  padding: 6px 16px;
+  border-radius: 4px;
+}
+
+.hall-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.publisher-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.publisher-info text {
+  font-size: 13px;
+  color: #666;
+}
+
+.verified-tag {
+  background: #e6f7ff;
+  color: #1890ff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.contact-btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+}
+
+/* 悬浮发布按钮 */
+.fab-button {
+  position: fixed;
+  right: 16px;
+  bottom: 80px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+  z-index: 100;
+}
+
+.fab-icon {
+  font-size: 32px;
+  color: #fff;
+  font-weight: 300;
+}
+
+/* 联系弹窗 */
+.contact-dialog {
+  padding: 16px 0;
+  text-align: center;
+}
+
+.publisher-name {
+  display: block;
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.phone-number {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  color: #1890ff;
+}
+
+/* 编辑弹窗 */
+.edit-popup {
+  padding: 20px 16px;
+}
+
+.popup-title {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.edit-item {
+  margin-bottom: 16px;
+}
+
+.edit-item text {
+  display: block;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.submit-btn {
+  margin-top: 16px;
+  border-radius: 20px;
+}

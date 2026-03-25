@@ -3,7 +3,6 @@ import { get, post } from "../request";
 // 风险预警数据类型
 export interface RiskWarning {
   id: number;
-  icon: string;
   title: string;
   content: string;
   time: string;

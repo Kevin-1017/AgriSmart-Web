@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"d:\\\\Kevin\\\\项目\\\\毕设\\\\project\\\\agri-smart-miniprogram\\\\src\\\\components\")",
+      "Bash(curl -sL https://registry.npmjs.org/echarts-for-weixin/-/echarts-for-weixin-1.1.0.tgz -o /tmp/echarts-for-weixin.tgz)",
+      "Bash(tar -xf /tmp/echarts-for-weixin.tgz -C /tmp/)",
+      "Read(//tmp/**)",
+      "WebFetch(domain:github.com)",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm remove:*)",
+      "Bash(npm run:*)",
+      "Bash(dir \"d:\\\\Kevin\\\\项目\\\\毕设\\\\project\\\\agri-smart-miniprogram\\\\dist\\\\components\")"
+    ],
+    "additionalDirectories": [
+      "d:\\Kevin\\项目\\毕设\\project\\agri-smart-miniprogram\\src\\components"
+    ]
+  }
+}
