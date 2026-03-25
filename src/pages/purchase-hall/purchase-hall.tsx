@@ -1,55 +1,65 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { View, Text } from '@tarojs/components';
-import { SearchBar, Button, Dialog, Popup, Input, HoverButton } from '@nutui/nutui-react-taro';
-import Taro, { useRouter } from '@tarojs/taro';
-import { useSelector, useDispatch } from 'react-redux';
-import { RootState, AppDispatch } from '@/store';
-import { deleteOrderByUser } from '@/store/orderSlice';
-import type { Order } from '@/store/orderSlice';
-import PageLayout, { PageLayoutRef } from '@/components/PageLayout';
-import './purchase-hall.scss';
+import React, { useRef, useState, useEffect } from "react";
+import { View, Text } from "@tarojs/components";
+import {
+  SearchBar,
+  Button,
+  Dialog,
+  Popup,
+  Input,
+  HoverButton,
+} from "@nutui/nutui-react-taro";
+import Taro, { useRouter } from "@tarojs/taro";
+import { Plus } from "@nutui/icons-react-taro";
+import { useSelector, useDispatch } from "react-redux";
+import { RootState, AppDispatch } from "@/store";
+import { deleteOrderByUser } from "@/store/orderSlice";
+import type { Order } from "@/store/orderSlice";
+import PageLayout, { PageLayoutRef } from "@/components/PageLayout";
+import "./purchase-hall.scss";
 
 // 模拟采购订单数据
 const mockOrders: Order[] = [
   {
-    id: '1',
-    productName: '茶籽',
+    id: "1",
+    productName: "茶籽",
     quantity: 10,
-    unit: '吨',
-    description: '我需要采购干茶籽，无霉变，榨油用的，福建福州收货，计划采购 10 吨，有货的老板欢迎报价联系我，平台交易。',
-    sourceLocation: '全国',
-    deliveryAddress: '福建福州',
-    publisherName: '福建采购商 (1955)',
-    publisherPhone: '13812341955',
-    publishTime: '6 分钟前',
-    type: 'purchase',
+    unit: "吨",
+    description:
+      "我需要采购干茶籽，无霉变，榨油用的，福建福州收货，计划采购 10 吨，有货的老板欢迎报价联系我，平台交易。",
+    sourceLocation: "全国",
+    deliveryAddress: "福建福州",
+    publisherName: "福建采购商 (1955)",
+    publisherPhone: "13812341955",
+    publishTime: "6 分钟前",
+    type: "purchase",
   },
   {
-    id: '2',
-    productName: '苹果 红富士',
+    id: "2",
+    productName: "苹果 红富士",
     quantity: 2000,
-    unit: '斤',
-    description: '电商勿扰，代购勿扰。欢迎产品果农，能提供样品优先联系',
-    sourceLocation: '全国',
-    deliveryAddress: '河南省信阳市',
-    publisherName: '河南采购商 (3037)',
-    publisherPhone: '13956783037',
-    publishTime: '9 小时前',
-    type: 'purchase',
+    unit: "斤",
+    description: "电商勿扰，代购勿扰。欢迎产品果农，能提供样品优先联系",
+    sourceLocation: "全国",
+    deliveryAddress: "河南省信阳市",
+    publisherName: "河南采购商 (3037)",
+    publisherPhone: "13956783037",
+    publishTime: "9 小时前",
+    type: "purchase",
   },
   {
-    id: '3',
-    productName: '大米 东北稻花香',
+    id: "3",
+    productName: "大米 东北稻花香",
     quantity: 5,
-    unit: '吨',
+    unit: "吨",
     price: 3.5,
-    description: '长期采购优质东北稻花香大米，要求新米，颗粒饱满，无杂质，适合商超供应。',
-    sourceLocation: '黑龙江',
-    deliveryAddress: '北京市朝阳区',
-    publisherName: '北京采购商 (8888)',
-    publisherPhone: '13512348888',
-    publishTime: '1 天前',
-    type: 'purchase',
+    description:
+      "长期采购优质东北稻花香大米，要求新米，颗粒饱满，无杂质，适合商超供应。",
+    sourceLocation: "黑龙江",
+    deliveryAddress: "北京市朝阳区",
+    publisherName: "北京采购商 (8888)",
+    publisherPhone: "13512348888",
+    publishTime: "1 天前",
+    type: "purchase",
   },
 ];
 
@@ -64,10 +74,10 @@ const PurchaseHallPage: React.FC = () => {
   const [isMyPurchase, setIsMyPurchase] = useState(false);
 
   const [ordersState, setOrdersState] = useState<Order[]>(mockOrders);
-  const [searchValue, setSearchValue] = useState('');
+  const [searchValue, setSearchValue] = useState("");
   const [showContactDialog, setShowContactDialog] = useState(false);
-  const [currentPhone, setCurrentPhone] = useState('');
-  const [currentPublisher, setCurrentPublisher] = useState('');
+  const [currentPhone, setCurrentPhone] = useState("");
+  const [currentPublisher, setCurrentPublisher] = useState("");
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [currentDeleteId, setCurrentDeleteId] = useState<string | null>(null);
   const [showEditPopup, setShowEditPopup] = useState(false);
@@ -76,15 +86,16 @@ const PurchaseHallPage: React.FC = () => {
   useEffect(() => {
     // 判断是否从个人中心进入
     const from = router.params?.from;
-    setIsMyPurchase(from === 'profile');
+    setIsMyPurchase(from === "profile");
   }, [router.params]);
 
   // 筛选订单：如果从个人中心进入，只显示当前用户的订单
   const displayOrders = isMyPurchase
     ? ordersState.filter(
-        order => order.type === 'purchase' && order.publisherPhone === user.phone
+        (order) =>
+          order.type === "purchase" && order.publisherPhone === user.phone,
       )
-    : ordersState.filter(order => order.type === 'purchase');
+    : ordersState.filter((order) => order.type === "purchase");
 
   const handleContact = (order: Order) => {
     setCurrentPhone(order.publisherPhone);
@@ -106,9 +117,11 @@ const PurchaseHallPage: React.FC = () => {
 
   const confirmDelete = () => {
     if (currentDeleteId && user.phone) {
-      dispatch(deleteOrderByUser({ orderId: currentDeleteId, phone: user.phone }));
-      setOrdersState(prev => prev.filter(o => o.id !== currentDeleteId));
-      pageLayoutRef.current?.showSucMsg('删除成功');
+      dispatch(
+        deleteOrderByUser({ orderId: currentDeleteId, phone: user.phone }),
+      );
+      setOrdersState((prev) => prev.filter((o) => o.id !== currentDeleteId));
+      pageLayoutRef.current?.showSucMsg("删除成功");
     }
     setShowDeleteDialog(false);
     setCurrentDeleteId(null);
@@ -121,22 +134,26 @@ const PurchaseHallPage: React.FC = () => {
 
   const handlePublish = () => {
     if (!user.isLoggedIn) {
-      pageLayoutRef.current?.showErrMsg('请先登录');
-      setTimeout(() => Taro.navigateTo({ url: '/pages/login/login' }), 1000);
+      pageLayoutRef.current?.showErrMsg("请先登录");
+      setTimeout(() => Taro.navigateTo({ url: "/pages/login/login" }), 1000);
       return;
     }
     // 跳转到发布页面（采购类型）
-    Taro.navigateTo({ url: '/pages/publish/publish?type=purchase' });
+    Taro.navigateTo({ url: "/pages/publish/publish?type=purchase" });
   };
 
   // 过滤订单
-  const filteredOrders = displayOrders.filter(order =>
-    order.productName.toLowerCase().includes(searchValue.toLowerCase()) ||
-    order.deliveryAddress.includes(searchValue)
+  const filteredOrders = displayOrders.filter(
+    (order) =>
+      order.productName.toLowerCase().includes(searchValue.toLowerCase()) ||
+      order.deliveryAddress.includes(searchValue),
   );
 
   return (
-    <PageLayout ref={pageLayoutRef} title={isMyPurchase ? '我的采购' : '采购大厅'}>
+    <PageLayout
+      ref={pageLayoutRef}
+      title={isMyPurchase ? "我的采购" : "采购大厅"}
+    >
       <View className="purchase-hall-container">
         {/* 搜索框 */}
         {!isMyPurchase && (
@@ -242,13 +259,13 @@ const PurchaseHallPage: React.FC = () => {
         </View>
       </View>
 
-      {/* 发布按钮（仅采购大厅显示） */}
+      {/* 发布按钮 */}
       {!isMyPurchase && (
-        <HoverButton
-          className="fab-button"
-          icon={<Text className="fab-icon">+</Text>}
-          onClick={handlePublish}
-        />
+        <HoverButton>
+          <HoverButton.Item icon={<Plus />} onClick={handlePublish}>
+            发布采购
+          </HoverButton.Item>
+        </HoverButton>
       )}
 
       {/* 联系弹窗 */}
@@ -290,30 +307,45 @@ const PurchaseHallPage: React.FC = () => {
             <>
               <View className="edit-item">
                 <Text>产品名称：</Text>
-                <Input placeholder="请输入产品名称" value={editingOrder.productName} />
+                <Input
+                  placeholder="请输入产品名称"
+                  value={editingOrder.productName}
+                />
               </View>
               <View className="edit-item">
                 <Text>数量：</Text>
-                <Input placeholder="请输入数量" value={String(editingOrder.quantity)} />
+                <Input
+                  placeholder="请输入数量"
+                  value={String(editingOrder.quantity)}
+                />
               </View>
               <View className="edit-item">
                 <Text>收货地址：</Text>
-                <Input placeholder="请输入收货地址" value={editingOrder.deliveryAddress} />
+                <Input
+                  placeholder="请输入收货地址"
+                  value={editingOrder.deliveryAddress}
+                />
               </View>
               <View className="edit-item">
                 <Text>订单信息：</Text>
-                <Input placeholder="请输入订单信息" value={editingOrder.description} />
+                <Input
+                  placeholder="请输入订单信息"
+                  value={editingOrder.description}
+                />
               </View>
               <View className="edit-item">
                 <Text>期望货源地：</Text>
-                <Input placeholder="请输入期望货源地" value={editingOrder.sourceLocation} />
+                <Input
+                  placeholder="请输入期望货源地"
+                  value={editingOrder.sourceLocation}
+                />
               </View>
               <Button
                 type="primary"
                 size="large"
                 className="submit-btn"
                 onClick={() => {
-                  pageLayoutRef.current?.showSucMsg('修改成功');
+                  pageLayoutRef.current?.showSucMsg("修改成功");
                   setShowEditPopup(false);
                 }}
               >

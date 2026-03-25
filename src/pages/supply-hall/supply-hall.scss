@@ -14,7 +14,6 @@
 }
 
 .page-title text {
-  font-size: 18px;
   font-weight: bold;
   color: #333;
 }
@@ -52,13 +51,11 @@
 }
 
 .product-name {
-  font-size: 18px;
   font-weight: bold;
   color: #333;
 }
 
 .publish-time {
-  font-size: 12px;
   color: #999;
 }
 
@@ -70,7 +67,6 @@
 }
 
 .quantity-text {
-  font-size: 20px;
   font-weight: bold;
   color: #ff4d4f;
 }
@@ -79,7 +75,6 @@
   background: #fff7e6;
   padding: 2px 8px;
   border-radius: 4px;
-  font-size: 12px;
   color: #ff9800;
 }
 
@@ -88,7 +83,6 @@
 }
 
 .order-description text {
-  font-size: 14px;
   color: #666;
   line-height: 1.5;
 }
@@ -99,13 +93,11 @@
 }
 
 .info-label {
-  font-size: 13px;
   color: #999;
   min-width: 80px;
 }
 
 .info-value {
-  font-size: 13px;
   color: #666;
 }
 
@@ -139,7 +131,6 @@
 }
 
 .publisher-info text {
-  font-size: 13px;
   color: #666;
 }
 
@@ -148,34 +139,11 @@
   color: #1890ff;
   padding: 2px 6px;
   border-radius: 4px;
-  font-size: 11px;
 }
 
 .contact-btn {
   padding: 6px 16px;
   border-radius: 20px;
-}
-
-/* 悬浮发布按钮 */
-.fab-button {
-  position: fixed;
-  right: 16px;
-  bottom: 80px;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
-  z-index: 100;
-}
-
-.fab-icon {
-  font-size: 32px;
-  color: #fff;
-  font-weight: 300;
 }
 
 /* 联系弹窗 */
@@ -186,14 +154,12 @@
 
 .publisher-name {
   display: block;
-  font-size: 16px;
   color: #333;
   margin-bottom: 8px;
 }
 
 .phone-number {
   display: block;
-  font-size: 20px;
   font-weight: bold;
   color: #1890ff;
 }
@@ -204,7 +170,6 @@
 }
 
 .popup-title {
-  font-size: 18px;
   font-weight: bold;
   text-align: center;
   margin-bottom: 20px;
@@ -216,7 +181,6 @@
 
 .edit-item text {
   display: block;
-  font-size: 14px;
   color: #666;
   margin-bottom: 8px;
 }

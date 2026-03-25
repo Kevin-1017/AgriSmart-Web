@@ -13,6 +13,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../store";
 import { getRiskWarning, type RiskWarning } from "@/services/api";
 import PageLayout, { PageLayoutRef } from "@/components/PageLayout";
+// @ts-ignore
 import * as echarts from "../../components/ec-canvas/echarts.min.js";
 import "./index.scss";
 
@@ -501,6 +502,15 @@ const HomePage = () => {
                       </View>
                     </View>
 
+                    {/* Echarts 图表 */}
+                    <View style={{ height: "280px", width: "100%" }}>
+                      <ec-canvas
+                        id="mychart"
+                        canvas-id="mychart"
+                        ec={{ onInit: initChart }}
+                      />
+                    </View>
+
                     {/* 系统预测建议模块 */}
                     <View
                       style={{
@@ -625,39 +635,6 @@ const HomePage = () => {
                             </Text>
                           </View>
                         ))}
-                    </View>
-
-                    {/* Echarts 图表 */}
-                    <View style={{ height: "280px", width: "100%" }}>
-                      <ec-canvas
-                        id="mychart"
-                        canvas-id="mychart"
-                        ec={{ onInit: initChart }}
-                      />
-
-                      <View
-                        style={{ display: "flex", justifyContent: "center" }}
-                      >
-                        <Button
-                          type={
-                            timeRange === "sevenDays" ? "primary" : "default"
-                          }
-                          size="small"
-                          onClick={() => setTimeRange("sevenDays")}
-                          style={{ marginRight: "8px" }}
-                        >
-                          7 天
-                        </Button>
-                        <Button
-                          type={
-                            timeRange === "thirtyDays" ? "primary" : "default"
-                          }
-                          size="small"
-                          onClick={() => setTimeRange("thirtyDays")}
-                        >
-                          30 天
-                        </Button>
-                      </View>
                     </View>
                   </Tabs.TabPane>
                 ))}
