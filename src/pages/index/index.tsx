@@ -11,7 +11,7 @@ import { Reload } from "@nutui/icons-react-taro";
 import Taro from "@tarojs/taro";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store";
-import { getRiskWarning, type RiskWarning } from "@/services/api";
+import { getRiskWarning, type RiskWarning } from "@/services/api/risk-warning";
 import PageLayout, { PageLayoutRef } from "@/components/PageLayout";
 // @ts-ignore
 import * as echarts from "../../components/ec-canvas/echarts.min.js";

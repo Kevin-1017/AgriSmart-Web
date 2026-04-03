@@ -9,7 +9,12 @@
       "Bash(pnpm add:*)",
       "Bash(pnpm remove:*)",
       "Bash(npm run:*)",
-      "Bash(dir \"d:\\\\Kevin\\\\项目\\\\毕设\\\\project\\\\agri-smart-miniprogram\\\\dist\\\\components\")"
+      "Bash(dir \"d:\\\\Kevin\\\\项目\\\\毕设\\\\project\\\\agri-smart-miniprogram\\\\dist\\\\components\")",
+      "Bash(grep -r \"Picker\" node_modules/.pnpm/@nutui+nutui-react-taro*/node_modules/@nutui/nutui-react-taro/dist/components/picker/index.d.ts)",
+      "Bash(dir \"d:\\\\Kevin\\\\项目\\\\毕设\\\\project\\\\agri-smart-miniprogram\\\\src\")",
+      "Bash(npm install:*)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm run:*)"
     ],
     "additionalDirectories": [
       "d:\\Kevin\\项目\\毕设\\project\\agri-smart-miniprogram\\src\\components"

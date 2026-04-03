@@ -22,7 +22,3 @@ export interface RiskWarningParams {
 export function getRiskWarning(params: RiskWarningParams) {
   return get<RiskWarning[]>("/risk-warning/get", params);
 }
-
-export default {
-  getRiskWarning,
-};

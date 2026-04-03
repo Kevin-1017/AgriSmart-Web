@@ -8,7 +8,7 @@ import { setActiveTab } from "../../store/tabSlice";
 import { RootState } from "../../store";
 import "./index.scss";
 
-const tabList = [
+export const tabList = [
   { path: "pages/index/index", name: "首页", icon: <Home /> },
   {
     path: "pages/supply-hall/supply-hall",

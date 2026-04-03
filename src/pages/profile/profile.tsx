@@ -23,20 +23,20 @@ const ProfilePage: React.FC = () => {
       content: "确定要退出登录吗？",
       success: (res) => {
         if (res.confirm) {
-          dispatch(logout as any)();
+          dispatch(logout());
           pageLayoutRef.current?.showSucMsg("已退出");
         }
       },
     });
   };
 
-  const navigateTo = (url: string) => {
+  const navigateToMyOrder = (type: "supply" | "purchase") => {
     if (!userState.isLoggedIn) {
       pageLayoutRef.current?.showErrMsg("请先登录");
       return;
     }
-    // 携带 from 参数，标识从个人中心进入
-    Taro.navigateTo({ url: `${url}?from=profile` });
+    // 跳转到我的订单页面（非 tabBar 页面）
+    Taro.navigateTo({ url: `/pages/my-order/my-order?type=${type}` });
   };
 
   return (
@@ -45,13 +45,7 @@ const ProfilePage: React.FC = () => {
         {/* 用户信息卡片 */}
         <View className="user-card">
           <View className="user-info">
-            <Avatar
-              size="large"
-              icon={
-                userState.avatar ||
-                "https://img12.360buyimg.com/imagetools/jfs/t1/143702/31/16654/116794/5fc6f06dE5a2f0c9d/02c8fcf2bec0b8d9.png"
-              }
-            />
+            <Avatar size="large" />
             <View className="user-details">
               {userState.isLoggedIn ? (
                 <>
@@ -94,14 +88,14 @@ const ProfilePage: React.FC = () => {
           <View className="menu-card">
             <View
               className="menu-item"
-              onClick={() => navigateTo("/pages/purchase-hall/purchase-hall")}
+              onClick={() => navigateToMyOrder("purchase")}
             >
               <Text>我的采购</Text>
               <Text className="arrow">›</Text>
             </View>
             <View
               className="menu-item"
-              onClick={() => navigateTo("/pages/supply-hall/supply-hall")}
+              onClick={() => navigateToMyOrder("supply")}
             >
               <Text>我的供应</Text>
               <Text className="arrow">›</Text>

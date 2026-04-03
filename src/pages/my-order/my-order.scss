@@ -1,0 +1,160 @@
+.my-order-container {
+  padding: 90px 24px 0;
+  background-color: #f5f5f5;
+  .search-section {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: #ffffff;
+    padding: 8px 12px;
+  }
+
+  .order-list {
+    margin-top: 18px;
+    padding-bottom: 32px;
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 0;
+      color: #999;
+    }
+    .order-item {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 18px;
+
+      .order-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 8px;
+
+        .product-name {
+          font-weight: bold;
+          color: #333;
+        }
+
+        .publish-time {
+          color: #999;
+        }
+      }
+
+      .order-quantity {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+
+        .quantity-text {
+          font-weight: bold;
+          color: #ff4d4f;
+        }
+
+        .price-tag {
+          background: #fff7e6;
+          padding: 2px 8px;
+          border-radius: 4px;
+          color: #ff9800;
+        }
+      }
+
+      .order-description {
+        margin-bottom: 8px;
+
+        text {
+          color: #666;
+          line-height: 1.5;
+        }
+      }
+
+      .order-info-row {
+        display: flex;
+        margin-bottom: 4px;
+
+        .info-label {
+          color: #999;
+          min-width: 80px;
+        }
+
+        .info-value {
+          color: #666;
+        }
+      }
+
+      .order-footer {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #f0f0f0;
+
+        .my-order-actions {
+          display: flex;
+          justify-content: flex-end;
+          gap: 8px;
+
+          .action-btn {
+            padding: 6px 16px;
+            border-radius: 4px;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* 联系弹窗 */
+.contact-dialog {
+  padding: 16px 0;
+  text-align: center;
+
+  .publisher-name {
+    display: block;
+    color: #333;
+    margin-bottom: 8px;
+  }
+
+  .phone-number {
+    display: block;
+    font-weight: bold;
+    color: #1890ff;
+  }
+}
+
+/* 编辑弹窗 */
+.edit-popup {
+  padding: 16px;
+
+  .popup-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+    margin-top: 16px;
+    position: relative;
+
+    .popup-title {
+      font-weight: bold;
+      font-size: 32px;
+    }
+
+    .submit-btn {
+      position: absolute;
+      right: 0;
+      font-size: 24px;
+      padding: 6px 20px;
+      border-radius: 20px;
+    }
+  }
+
+  .form-container {
+    max-height: calc(60vh - 70px);
+    overflow-y: auto;
+  }
+}
+
+.hover-button {
+  --nutui-hoverbutton-position-bottom: 180px;
+  --nutui-hoverbutton-item-background: #ffffff;
+}

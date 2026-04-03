@@ -1,20 +1,18 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import Taro from '@tarojs/taro';
-import { getStorage, setStorage } from '@/services/storage';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import Taro from "@tarojs/taro";
+import { getStorage, setStorage } from "@/utils/storage";
 
-const STORAGE_KEY_USER = 'user_info';
+const STORAGE_KEY_USER = "user_info";
 
 export interface User {
   phone: string;
   username: string;
-  avatar?: string;
   isLoggedIn: boolean;
 }
 
 const initialState: User = {
-  phone: '',
-  username: '',
-  avatar: '',
+  phone: "",
+  username: "",
   isLoggedIn: false,
 };
 
@@ -30,25 +28,23 @@ export const loadUserFromStorage = async (): Promise<User | null> => {
 };
 
 export const userSlice = createSlice({
-  name: 'user',
+  name: "user",
   initialState,
   reducers: {
-    setUser: (state, action: PayloadAction<User>) => {
+    login: (state, action: PayloadAction<User>) => {
       state.phone = action.payload.phone;
       state.username = action.payload.username;
-      state.avatar = action.payload.avatar;
       state.isLoggedIn = action.payload.isLoggedIn;
       syncUserToStorage(action.payload);
     },
     logout: (state) => {
-      state.phone = '';
-      state.username = '';
-      state.avatar = '';
+      state.phone = "";
+      state.username = "";
       state.isLoggedIn = false;
       Taro.removeStorage({ key: STORAGE_KEY_USER }).catch(console.error);
     },
   },
 });
 
-export const { setUser, logout } = userSlice.actions;
+export const { login, logout } = userSlice.actions;
 export default userSlice.reducer;

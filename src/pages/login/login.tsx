@@ -1,53 +1,54 @@
-import React, { useState } from "react";
-import { View, Text, Input } from "@tarojs/components";
-import { Button } from "@nutui/nutui-react-taro";
+import React from "react";
+import { View, Text } from "@tarojs/components";
+import { Button, Form, FormItem, Input } from "@nutui/nutui-react-taro";
 import Taro from "@tarojs/taro";
 import { useDispatch } from "react-redux";
-import { setUser } from "@/store/userSlice";
+import { login as setLogin } from "@/store/userSlice";
+import { login } from "@/services/api/login";
 import "./login.scss";
 
 const LoginPage: React.FC = () => {
   const dispatch = useDispatch();
-  const [phone, setPhone] = useState("");
-  const [password, setPassword] = useState("");
-
-  const validatePhone = (val: string) => {
-    return /^1[3-9]\d{9}$/.test(val);
+  const [form] = Form.useForm();
+  const validatePhone = (_rule: any, value: string) => {
+    if (!value) return false;
+    return /^1[3-9]\d{9}$/.test(value);
   };
 
-  const handleSubmit = async () => {
-    if (!phone) {
-      Taro.showToast({ title: "请输入手机号", icon: "none" });
-      return;
-    }
-    if (!validatePhone(phone)) {
-      Taro.showToast({ title: "手机号格式不正确", icon: "none" });
-      return;
-    }
-    if (!password) {
-      Taro.showToast({ title: "请输入密码", icon: "none" });
-      return;
-    }
-    if (password.length < 6) {
-      Taro.showToast({ title: "密码至少 6 位", icon: "none" });
-      return;
-    }
+  const validatePassword = (_rule: any, value: string) => {
+    if (!value) return false;
+    return value.length >= 6;
+  };
 
-    // 登录成功，设置用户信息
-    const user = {
-      phone,
-      username: phone.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2"),
-      avatar: "",
-      isLoggedIn: true,
-    };
+  const rules = {
+    phone: [
+      { required: true, message: "请输入手机号" },
+      { validator: validatePhone, message: "手机号格式不正确" },
+    ],
+    password: [
+      { required: true, message: "请输入密码" },
+      { validator: validatePassword, message: "密码至少 6 位" },
+    ],
+  };
 
-    dispatch(setUser(user));
-
-    Taro.showToast({ title: "登录成功", icon: "success" });
-
-    setTimeout(() => {
-      Taro.navigateBack();
-    }, 1000);
+  const handleLogin = async (values: any) => {
+    try {
+      const res = await login(values);
+      // 保存用户信息到 RTK（会自动同步到 storage）
+      dispatch(
+        setLogin({
+          phone: res.phone,
+          username: res.username,
+          isLoggedIn: true,
+        }),
+      );
+      Taro.showToast({ title: "登录成功", icon: "success" });
+      setTimeout(() => {
+        Taro.navigateBack();
+      }, 1000);
+    } catch (error) {
+      Taro.showToast({ title: "登录失败", icon: "error" });
+    }
   };
 
   return (
@@ -61,42 +62,28 @@ const LoginPage: React.FC = () => {
           <Text className="login-subtitle">农产品产销智能决策系统</Text>
         </View>
 
-        <View className="login-form">
-          <View className="form-item">
-            <Input
-              type="number"
-              maxlength={11}
-              placeholder="请输入手机号"
-              value={phone}
-              onInput={(e) => setPhone(e.detail.value)}
-              className="login-input"
-            />
+        <Form form={form} onFinish={handleLogin}>
+          <FormItem name="phone" rules={rules.phone}>
+            <Input placeholder="请输入手机号" type="number" maxLength={11} />
+          </FormItem>
+
+          <FormItem name="password" rules={rules.password}>
+            <Input placeholder="请输入密码" type="password" maxLength={20} />
+          </FormItem>
+
+          <View className="login-tips">
+            <Text>首次使用将自动注册账号</Text>
           </View>
 
-          <View className="form-item">
-            <Input
-              password
-              maxlength={20}
-              placeholder="请输入密码"
-              value={password}
-              onInput={(e) => setPassword(e.detail.value)}
-              className="login-input"
-            />
-          </View>
-        </View>
-
-        <View className="login-tips">
-          <Text>首次使用将自动注册账号</Text>
-        </View>
-
-        <Button
-          type="primary"
-          size="large"
-          onClick={handleSubmit}
-          className="login-button"
-        >
-          登录
-        </Button>
+          <Button
+            type="primary"
+            size="large"
+            nativeType="submit"
+            className="login-button"
+          >
+            登录
+          </Button>
+        </Form>
       </View>
     </View>
   );

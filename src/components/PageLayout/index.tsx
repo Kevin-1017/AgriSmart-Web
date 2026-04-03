@@ -5,7 +5,6 @@ import CustomNavbar from "@/components/CustomNavbar";
 import CustomTabbar from "@/components/CustomTabbar";
 import { Notify } from "@nutui/nutui-react-taro";
 import { NetworkError } from "@nutui/icons-react-taro";
-
 import "./index.scss";
 
 export interface PageLayoutRef {
@@ -16,10 +15,11 @@ export interface PageLayoutRef {
 interface PageLayoutProps {
   children: React.ReactNode;
   title?: string;
+  showBack?: boolean;
 }
 
 const PageLayout = forwardRef<PageLayoutRef, PageLayoutProps>(
-  ({ children, title = "" }, ref) => {
+  ({ children, title = "", showBack = false }, ref) => {
     const { navHeight } = useNavbarHeight();
     const [msgShow, SetMsgShow] = useState(false);
     const [msg, SetMsg] = useState("");
@@ -40,7 +40,7 @@ const PageLayout = forwardRef<PageLayoutRef, PageLayoutProps>(
           setMsgStatus(true);
         },
       }),
-      []
+      [],
     );
 
     return (
@@ -55,8 +55,19 @@ const PageLayout = forwardRef<PageLayoutRef, PageLayoutProps>(
             paddingBottom: "60px",
           }}
         >
-          <CustomNavbar title={title} />
-          <View className="page-content" style={{ flex: 1, overflow: "auto", position: "relative", zIndex: 1 }}>
+          <CustomNavbar title={title} showBack={showBack} />
+          <View
+            className="page-content"
+            style={
+              {
+                flex: 1,
+                overflow: "auto",
+                position: "relative",
+                zIndex: 1,
+                "--nav-height": `${navHeight}px`,
+              } as React.CSSProperties
+            }
+          >
             <Notify
               className="custom-notify"
               visible={msgShow}

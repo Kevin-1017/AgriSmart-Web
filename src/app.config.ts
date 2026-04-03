@@ -6,6 +6,7 @@ export default defineAppConfig({
     "pages/profile/profile",
     "pages/login/login",
     "pages/publish/publish",
+    "pages/my-order/my-order",
   ],
   tabBar: {
     list: [

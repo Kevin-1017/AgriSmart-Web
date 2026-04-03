@@ -1,3 +1,4 @@
+import Taro from "@tarojs/taro";
 /**
  * 微信小程序 Storage 存储工具封装
  */
@@ -12,7 +13,7 @@ export const setStorage = async <T>(key: string, value: T): Promise<void> => {
       data: value,
     });
   } catch (error) {
-    console.error('setStorage error:', error);
+    console.error("setStorage error:", error);
     throw error;
   }
 };
@@ -37,7 +38,7 @@ export const removeStorage = async (key: string): Promise<void> => {
   try {
     await Taro.removeStorage({ key });
   } catch (error) {
-    console.error('removeStorage error:', error);
+    console.error("removeStorage error:", error);
     throw error;
   }
 };
@@ -49,7 +50,7 @@ export const clearStorage = async (): Promise<void> => {
   try {
     await Taro.clearStorage();
   } catch (error) {
-    console.error('clearStorage error:', error);
+    console.error("clearStorage error:", error);
     throw error;
   }
 };
