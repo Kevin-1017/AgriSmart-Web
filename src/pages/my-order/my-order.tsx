@@ -173,7 +173,7 @@ const MyOrderPage: React.FC = () => {
   }, [showEditPopup]);
 
   const handleEditConfirm = async (values: any) => {
-    if (!editingOrder) return;
+    if (!editingOrder || !editingOrder.id) return;
     try {
       const res = await updateOrder(editingOrder.id, {
         productName: values.productName,
@@ -288,7 +288,7 @@ const MyOrderPage: React.FC = () => {
                       删除
                     </Button>
                     <Button
-                      type="primary"
+                      type="success"
                       size="small"
                       className="action-btn"
                       onClick={() => handleEdit(order)}
@@ -333,7 +333,7 @@ const MyOrderPage: React.FC = () => {
           <View className="popup-header">
             <View className="popup-title">编辑订单</View>
             <Button
-              type="primary"
+              type="success"
               className="submit-btn"
               onClick={() => form.submit()}
             >

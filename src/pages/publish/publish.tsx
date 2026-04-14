@@ -161,7 +161,7 @@ const PublishPage: React.FC = () => {
                   取消
                 </Button>
                 <Button
-                  type="primary"
+                  type="success"
                   className="submit-btn"
                   nativeType="submit"
                 >

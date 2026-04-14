@@ -1,0 +1,271 @@
+.home-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 16px 24px 0 24px;
+
+  // 风险预警区域
+  .risk-warning-section {
+    background-color: #fff;
+    margin-bottom: 16px;
+    border-radius: 16px;
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      padding: 16px 16px 12px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .location-text {
+      font-size: 28px;
+      color: #999;
+      margin-left: 12px;
+    }
+
+    .risk-list {
+      .risk-item {
+        padding: 12px 16px;
+
+        .risk-item-header {
+          display: flex;
+          align-items: center;
+          margin-bottom: 8px;
+        }
+
+        .risk-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background-color: #ff6b6b;
+          color: #fff;
+          font-size: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-right: 8px;
+        }
+
+        .risk-title {
+          font-size: 28px;
+          font-weight: 600;
+          color: #333;
+          flex: 1;
+        }
+
+        .risk-time {
+          font-size: 24px;
+          color: #999;
+          margin-left: 12px;
+        }
+
+        .risk-content {
+          font-size: 26px;
+          color: #666;
+          line-height: 1.6;
+          display: block;
+        }
+
+        .risk-divider {
+          height: 1px;
+          background-color: #f0f0f0;
+          margin-top: 12px;
+        }
+      }
+
+      .no-risk {
+        padding: 40px 16px;
+        text-align: center;
+        font-size: 26px;
+        color: #999;
+      }
+    }
+  }
+
+  // 价格走势图区域
+  .price-trend-section {
+    background-color: #fff;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 16px;
+
+    .trend-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .trend-title {
+      font-size: 32px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .more-link {
+      font-size: 28px;
+      color: #999;
+    }
+
+    .arrow {
+      font-size: 28px;
+      color: #999;
+    }
+
+    .tabs-wrapper {
+      margin-bottom: 16px;
+    }
+
+    // 统计卡片
+    .stats-card {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      background-color: #f5f5f5;
+      border-radius: 16px;
+      margin-bottom: 16px;
+
+      .stats-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+
+        .stat-item {
+          text-align: center;
+          flex: 1;
+
+          .stat-label {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 8px;
+            display: block;
+          }
+
+          .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+            display: block;
+          }
+        }
+      }
+
+      .stats-footer {
+        display: flex;
+        justify-content: flex-end;
+        font-size: 24px;
+        color: #999;
+
+        .stat-unit {
+          margin-left: 16px;
+        }
+      }
+    }
+
+    // 图表容器
+    .chart-wrapper {
+      width: 100%;
+      height: 560px;
+    }
+
+    // 预测结果区域
+    .prediction-section {
+      background-color: #f9f9f9;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 12px;
+
+      .prediction-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .prediction-title {
+        font-size: 30px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      .prediction-tag {
+        margin-left: 16px;
+        background-color: #e6f7ff;
+        padding: 4px 16px;
+        border-radius: 20px;
+
+        .tag-text {
+          font-size: 22px;
+          color: #1890ff;
+        }
+      }
+
+      .prediction-card {
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 12px;
+        margin-bottom: 16px;
+
+        .prediction-card-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 8px;
+        }
+
+        .prediction-product {
+          font-size: 28px;
+          font-weight: bold;
+          color: #333;
+        }
+
+        .prediction-meta {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .trend-text {
+          font-size: 24px;
+          font-weight: bold;
+        }
+
+        .confidence-tag {
+          font-size: 20px;
+          color: #999;
+          background-color: #f5f5f5;
+          padding: 2px 8px;
+          border-radius: 6px;
+        }
+
+        .prediction-suggestion {
+          font-size: 24px;
+          color: #666;
+          line-height: 1.5;
+          display: block;
+        }
+
+        .prediction-reasons {
+          margin-top: 12px;
+          display: flex;
+          flex-wrap: wrap;
+        }
+
+        .reason-tag {
+          font-size: 22px;
+          color: #999;
+          background-color: #f5f5f5;
+          padding: 4px 12px;
+          border-radius: 6px;
+          margin-right: 12px;
+        }
+      }
+    }
+  }
+}
