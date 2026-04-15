@@ -40,6 +40,26 @@
     margin-top: 20px;
     border-radius: 18px;
 
+    // 价格预测提示
+    .price-prediction-tip {
+      margin-top: 16px;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-radius: 12px;
+      border: 1px solid #bae6fd;
+      box-shadow: 0 2px 8px rgba(24, 144, 255, 0.1);
+
+      text {
+        display: block;
+        font-size: 24px;
+        color: #1890ff;
+        font-weight: 600;
+        line-height: 1.5;
+        letter-spacing: 0.5px;
+      }
+    }
+
     // 底部按钮组
     .form-actions {
       display: flex;

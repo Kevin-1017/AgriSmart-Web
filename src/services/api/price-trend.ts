@@ -1,4 +1,4 @@
-import { get, post } from "../request";
+import { get } from "../request";
 
 // 价格趋势数据项
 export interface PriceTrendItem {

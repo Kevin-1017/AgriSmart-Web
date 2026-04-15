@@ -16,6 +16,7 @@ import {
   Picker,
 } from "@nutui/nutui-react-taro";
 import { publishOrder } from "@/services/api/order";
+import { getProductSuggestion } from "@/services/api/price-trend";
 import "./publish.scss";
 
 // 类型定义
@@ -56,12 +57,33 @@ const PublishPage: React.FC = () => {
   const orderType: OrderType = (router.params?.type as OrderType) || "purchase";
 
   const [showUnitPicker, setShowUnitPicker] = useState(false);
+  const [predictedPrice, setPredictedPrice] = useState<string | null>(null);
 
   const isPurchase = orderType === "purchase";
 
+  // 获取价格预测
+  const fetchPricePrediction = async (productName: string) => {
+    if (!productName?.trim() || orderType !== "supply") return;
+
+    try {
+      const res = await getProductSuggestion({ productName: productName.trim() });
+      if (res?.predictedPrice) {
+        setPredictedPrice(res.predictedPrice);
+      }
+    } catch (error) {
+      console.error("获取价格预测失败:", error);
+      setPredictedPrice(null);
+    }
+  };
+
   // 表单验证规则
   const rules: Record<string, FormItemRuleWithoutValidator[]> = {
-    productName: [{ required: true, message: "请输入产品名称" }],
+    productName: [
+      {
+        required: true,
+        message: "请输入产品名称",
+      },
+    ],
     quantity: [
       { required: true, message: "请输入数量" },
       {
@@ -175,7 +197,15 @@ const PublishPage: React.FC = () => {
               name="productName"
               rules={rules.productName}
             >
-              <Input className="form-input" placeholder="请输入产品名称" />
+              <Input
+                className="form-input"
+                placeholder="请输入产品名称"
+                onBlur={(value) => {
+                  if (value && orderType === "supply") {
+                    fetchPricePrediction(value);
+                  }
+                }}
+              />
             </FormItem>
             <FormItem
               label={isPurchase ? "采购数量" : "供应数量"}
@@ -204,6 +234,11 @@ const PublishPage: React.FC = () => {
                     placeholder="输入单价"
                   />
                 </FormItem>
+                {predictedPrice && (
+                  <View className="price-prediction-tip">
+                    <Text>系统预测价格：¥{predictedPrice}</Text>
+                  </View>
+                )}
               </>
             )}
             <FormItem
