@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { View, Text } from "@tarojs/components";
 import { SearchBar } from "@nutui/nutui-react-taro";
+import Taro, { useRouter } from "@tarojs/taro";
 import PageLayout, { PageLayoutRef } from "@/components/PageLayout";
 // @ts-ignore
 import * as echarts from "../../components/ec-canvas/echarts.min.js";
@@ -11,20 +12,21 @@ import {
 import "./price-trend.scss";
 
 const PriceTrendPage = () => {
+  const router = useRouter();
   const pageLayoutRef = useRef<PageLayoutRef>(null);
   const [searchValue, setSearchValue] = useState<string>("");
   const [priceTrendData, setPriceTrendData] =
     useState<ProductPriceTrendResponse | null>(null);
   const [hasData, setHasData] = useState<boolean>(true);
-  const [pageTitle, setPageTitle] = useState<string>("苹果价格行情");
-
+  const productPrams = router.params?.product || "苹果";
+  const [productName, setProductName] = useState<string>(productPrams);
   // 图表实例引用
   const originChartRef = useRef<any>(null);
   const wholesaleChartRef = useRef<any>(null);
 
-  // 初始加载数据
+  // 初始加载数据 - 从路由参数获取产品名称
   useEffect(() => {
-    fetchPriceData("苹果");
+    fetchPriceData(productPrams);
   }, []);
 
   // 当 option 变化时更新图表
@@ -71,20 +73,43 @@ const PriceTrendPage = () => {
   const originChartPrices = originData.map((item) => item.price);
   const originChartUnit = originData.length > 0 ? originData[0].unit : "";
 
-  // 计算 Y 轴范围（让波动更明显）
+  // 计算产地货源价格 Y 轴范围（刻度均匀）
   const originMinPrice =
     originChartPrices.length > 0 ? Math.min(...originChartPrices) : 0;
   const originMaxPrice =
     originChartPrices.length > 0 ? Math.max(...originChartPrices) : 0;
   const originPriceRange = originMaxPrice - originMinPrice;
-  const originYAxisMin =
-    originPriceRange > 0
-      ? Math.max(0, originMinPrice - originPriceRange * 0.1)
-      : originMinPrice * 0.9;
-  const originYAxisMax =
-    originPriceRange > 0
-      ? originMaxPrice + originPriceRange * 0.1
-      : originMaxPrice * 1.1;
+
+  // 计算合适的刻度间隔（目标 5-6 个刻度）
+  const originTargetTicks = 5;
+  let originRawInterval =
+    originPriceRange > 0 ? originPriceRange / originTargetTicks : 1;
+  const originMagnitude = Math.pow(
+    10,
+    Math.floor(Math.log10(originRawInterval)),
+  );
+  const originNormalized = originRawInterval / originMagnitude;
+  let originNiceInterval: number;
+  if (originNormalized < 1.5) {
+    originNiceInterval = 1 * originMagnitude;
+  } else if (originNormalized < 3.5) {
+    originNiceInterval = 2 * originMagnitude;
+  } else if (originNormalized < 7.5) {
+    originNiceInterval = 5 * originMagnitude;
+  } else {
+    originNiceInterval = 10 * originMagnitude;
+  }
+
+  const originYAxisMin = parseFloat(
+    (
+      Math.floor(originMinPrice / originNiceInterval) * originNiceInterval
+    ).toFixed(2),
+  );
+  const originYAxisMax = parseFloat(
+    (
+      Math.ceil(originMaxPrice / originNiceInterval) * originNiceInterval
+    ).toFixed(2),
+  );
 
   const wholesaleChartDates = wholesaleData.map((item) => {
     const date = new Date(item.priceDate);
@@ -94,20 +119,45 @@ const PriceTrendPage = () => {
   const wholesaleChartUnit =
     wholesaleData.length > 0 ? wholesaleData[0].unit : "";
 
-  // 计算销地批发市场 Y 轴范围（让波动更明显）
+  // 计算销地批发市场价格 Y 轴范围（刻度均匀）
   const wholesaleMinPrice =
     wholesaleChartPrices.length > 0 ? Math.min(...wholesaleChartPrices) : 0;
   const wholesaleMaxPrice =
     wholesaleChartPrices.length > 0 ? Math.max(...wholesaleChartPrices) : 0;
   const wholesalePriceRange = wholesaleMaxPrice - wholesaleMinPrice;
-  const wholesaleYAxisMin =
-    wholesalePriceRange > 0
-      ? Math.max(0, wholesaleMinPrice - wholesalePriceRange * 0.1)
-      : wholesaleMinPrice * 0.9;
-  const wholesaleYAxisMax =
-    wholesalePriceRange > 0
-      ? wholesaleMaxPrice + wholesalePriceRange * 0.1
-      : wholesaleMaxPrice * 1.1;
+
+  // 计算合适的刻度间隔（目标 5-6 个刻度）
+  const wholesaleTargetTicks = 5;
+  let wholesaleRawInterval =
+    wholesalePriceRange > 0 ? wholesalePriceRange / wholesaleTargetTicks : 1;
+  const wholesaleMagnitude = Math.pow(
+    10,
+    Math.floor(Math.log10(wholesaleRawInterval)),
+  );
+  const wholesaleNormalized = wholesaleRawInterval / wholesaleMagnitude;
+  let wholesaleNiceInterval: number;
+  if (wholesaleNormalized < 1.5) {
+    wholesaleNiceInterval = 1 * wholesaleMagnitude;
+  } else if (wholesaleNormalized < 3.5) {
+    wholesaleNiceInterval = 2 * wholesaleMagnitude;
+  } else if (wholesaleNormalized < 7.5) {
+    wholesaleNiceInterval = 5 * wholesaleMagnitude;
+  } else {
+    wholesaleNiceInterval = 10 * wholesaleMagnitude;
+  }
+
+  const wholesaleYAxisMin = parseFloat(
+    (
+      Math.floor(wholesaleMinPrice / wholesaleNiceInterval) *
+      wholesaleNiceInterval
+    ).toFixed(2),
+  );
+  const wholesaleYAxisMax = parseFloat(
+    (
+      Math.ceil(wholesaleMaxPrice / wholesaleNiceInterval) *
+      wholesaleNiceInterval
+    ).toFixed(2),
+  );
 
   // 构建产地货源价格图表配置
   const originChartOption = {
@@ -136,6 +186,7 @@ const PriceTrendPage = () => {
       type: "value",
       min: originYAxisMin,
       max: originYAxisMax,
+      interval: originNiceInterval,
       position: "left",
       offset: 5,
       axisLabel: {
@@ -201,6 +252,7 @@ const PriceTrendPage = () => {
       type: "value",
       min: wholesaleYAxisMin,
       max: wholesaleYAxisMax,
+      interval: wholesaleNiceInterval,
       position: "left",
       offset: 5,
       axisLabel: {
@@ -300,21 +352,21 @@ const PriceTrendPage = () => {
   const handleSearchClick = async () => {
     if (!searchValue.trim()) {
       // 如果搜索框为空，重置为默认产品
-      setPageTitle("苹果价格行情");
       setSearchValue("");
-      await fetchPriceData("苹果");
+      setProductName(productPrams);
+      await fetchPriceData(productPrams);
       return;
     }
-    setPageTitle(`${searchValue.trim()}价格行情`);
     setSearchValue(searchValue.trim());
+    setProductName(searchValue.trim());
     await fetchPriceData(searchValue.trim());
   };
 
   // 清空搜索
   const handleClearSearch = () => {
     setSearchValue("");
-    setPageTitle("苹果价格行情");
-    fetchPriceData("苹果");
+    setProductName(productPrams);
+    fetchPriceData(productPrams);
   };
 
   // 计算产地货源价格统计数据（用于顶部显示，从原始数据取）
@@ -331,7 +383,7 @@ const PriceTrendPage = () => {
 
   return (
     <>
-      <PageLayout ref={pageLayoutRef} title={pageTitle} showBack>
+      <PageLayout ref={pageLayoutRef} title="价格行情" showBack>
         <View className="price-trend-page">
           <SearchBar
             placeholder="搜索产品名称"
@@ -354,7 +406,7 @@ const PriceTrendPage = () => {
             <>
               {/* 产地货源价格图表 */}
               <View className="chart-container">
-                <Text className="chart-title">产地货源价格</Text>
+                <Text className="chart-title">{productName}产地货源价格</Text>
                 {/* 顶部数据显示框 */}
                 <View
                   style={{
@@ -461,7 +513,9 @@ const PriceTrendPage = () => {
 
               {/* 销地批发市场价格图表 */}
               <View className="chart-container">
-                <Text className="chart-title">销地批发市场价格</Text>
+                <Text className="chart-title">
+                  {productName}销地批发市场价格
+                </Text>
                 {/* 顶部数据显示框 */}
                 <View
                   style={{

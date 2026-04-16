@@ -19,12 +19,15 @@ const AMAP_KEY = "6190b089bf651751d48bab9b7a36f8c7";
 
 const productTypes = [
   { id: "pg", name: "苹果" },
+  { id: "qz", name: "茄子" },
   { id: "xg", name: "西瓜" },
 ];
 
 const HomePage = () => {
   const pageLayoutRef = useRef<PageLayoutRef>(null);
-  const [currentProduct, setCurrentProduct] = useState<string>("pg");
+  const [currentProduct, setCurrentProduct] = useState<string>(
+    productTypes[0].id,
+  );
   const [priceTrendData, setPriceTrendData] =
     useState<ProductPriceTrendResponse | null>(null);
   const [riskData, setRiskData] = useState<RiskWarning[]>([]);
@@ -107,7 +110,7 @@ const HomePage = () => {
   useEffect(() => {
     if (!chartRef.current || !priceTrendData) return;
     chartRef.current.setOption(chartOption, true);
-  }, [priceTrendData]);
+  }, [priceTrendData, chartRef.current]);
 
   // 组件卸载时清理图表
   useEffect(() => {
@@ -122,6 +125,7 @@ const HomePage = () => {
       }
     };
   }, []);
+
   // 获取当前产品的价格数据
   const currentData = priceTrendData?.origin || [];
 
@@ -133,14 +137,36 @@ const HomePage = () => {
   const chartPrices = currentData.map((item) => item.price);
   const chartUnit = currentData.length > 0 ? currentData[0].unit : "";
 
-  // 计算 Y 轴范围（让波动更明显）
+  // 计算 Y 轴范围（让波动更明显，刻度均匀）
   const minPrice = chartPrices.length > 0 ? Math.min(...chartPrices) : 0;
   const maxPrice = chartPrices.length > 0 ? Math.max(...chartPrices) : 0;
   const priceRange = maxPrice - minPrice;
-  const yAxisMin =
-    priceRange > 0 ? Math.max(0, minPrice - priceRange * 0.1) : minPrice * 0.9;
-  const yAxisMax =
-    priceRange > 0 ? maxPrice + priceRange * 0.1 : maxPrice * 1.1;
+
+  // 计算合适的刻度间隔（目标 5-6 个刻度）
+  const targetTicks = 5;
+  let rawInterval = priceRange > 0 ? priceRange / targetTicks : 1;
+
+  // 将间隔调整为"好看"的数字（1, 2, 5 的倍数）
+  const magnitude = Math.pow(10, Math.floor(Math.log10(rawInterval)));
+  const normalized = rawInterval / magnitude;
+  let niceInterval: number;
+  if (normalized < 1.5) {
+    niceInterval = 1 * magnitude;
+  } else if (normalized < 3.5) {
+    niceInterval = 2 * magnitude;
+  } else if (normalized < 7.5) {
+    niceInterval = 5 * magnitude;
+  } else {
+    niceInterval = 10 * magnitude;
+  }
+
+  // 根据 niceInterval 重新计算 min 和 max
+  const yAxisMin = parseFloat(
+    (Math.floor(minPrice / niceInterval) * niceInterval).toFixed(2),
+  );
+  const yAxisMax = parseFloat(
+    (Math.ceil(maxPrice / niceInterval) * niceInterval).toFixed(2),
+  );
 
   // 获取最新的价格数据用于顶部统计显示（取最近 7 天）
   const last7Days = currentData.slice(-7);
@@ -182,6 +208,7 @@ const HomePage = () => {
       type: "value",
       min: yAxisMin,
       max: yAxisMax,
+      interval: niceInterval,
       position: "left",
       offset: 5,
       axisLabel: {
@@ -271,6 +298,8 @@ const HomePage = () => {
       const res = await getProductSuggestion({ productName: product.name });
       if (res) {
         setPredictionData(res);
+      } else {
+        setPredictionData(null);
       }
     } catch (error) {
       pageLayoutRef.current?.showErrMsg(error);
@@ -279,8 +308,9 @@ const HomePage = () => {
 
   // 跳转到价格趋势页
   const goToPriceTrend = () => {
+    const product = productTypes.find((item) => item.id === currentProduct);
     Taro.navigateTo({
-      url: "/pages/price-trend/price-trend",
+      url: `/pages/price-trend/price-trend?product=${product?.name || "苹果"}`,
     });
   };
 
@@ -330,8 +360,8 @@ const HomePage = () => {
               <Tabs
                 value={currentProduct}
                 duration={0}
-                onChange={(val) => {
-                  setCurrentProduct(val as string);
+                onChange={(val: string) => {
+                  setCurrentProduct(val);
                 }}
               >
                 {productTypes.map((product) => (
@@ -365,13 +395,15 @@ const HomePage = () => {
                     </View>
 
                     {/* Echarts 图表 */}
-                    <View className="chart-wrapper">
-                      <ec-canvas
-                        id="mychart"
-                        canvas-id="mychart"
-                        ec={{ onInit: initChart }}
-                      />
-                    </View>
+                    {currentProduct === product.id && (
+                      <View className="chart-wrapper">
+                        <ec-canvas
+                          id="mychart"
+                          canvas-id="mychart"
+                          ec={{ onInit: initChart }}
+                        />
+                      </View>
+                    )}
 
                     {/* 系统预测建议模块 */}
                     <View className="prediction-section">
