@@ -121,7 +121,7 @@ const PurchaseHallPage: React.FC = () => {
         {/* 搜索框 */}
         <View className="search-section">
           <SearchBar
-            placeholder="搜索农产品名称、收货地"
+            placeholder="搜索农产品名称"
             value={searchValue}
             onChange={(val) => {
               setSearchValue(val);

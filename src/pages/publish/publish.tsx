@@ -66,9 +66,13 @@ const PublishPage: React.FC = () => {
     if (!productName?.trim() || orderType !== "supply") return;
 
     try {
-      const res = await getProductSuggestion({ productName: productName.trim() });
-      if (res?.predictedPrice) {
+      const res = await getProductSuggestion({
+        productName: productName.trim(),
+      });
+      if (res && res.predictedPrice) {
         setPredictedPrice(res.predictedPrice);
+      } else {
+        setPredictedPrice(null);
       }
     } catch (error) {
       console.error("获取价格预测失败:", error);

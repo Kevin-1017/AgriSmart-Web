@@ -14,7 +14,8 @@
       "Bash(dir \"d:\\\\Kevin\\\\项目\\\\毕设\\\\project\\\\agri-smart-miniprogram\\\\src\")",
       "Bash(npm install:*)",
       "Bash(pnpm install:*)",
-      "Bash(pnpm run:*)"
+      "Bash(pnpm run:*)",
+      "Bash(dir /b)"
     ],
     "additionalDirectories": [
       "d:\\Kevin\\项目\\毕设\\project\\agri-smart-miniprogram\\src\\components"
